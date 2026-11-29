@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhancement One – Computer Science ePortfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Aleksandr Donovan – Computer Science ePortfolio</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="code-review.html">Code Review</a>
+            <a href="enhancement-one.html">Enhancement One</a>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Enhancement One: Software Design and Engineering</h2>
+            <p>
+                <strong>Artifact:</strong> Travlr Getaways, a full-stack travel booking
+                application built in CS 465 Full Stack Development
+            </p>
+            <ul>
+                <li><a href="https://github.com/KlausFarron/CS-465-full-stack-development/tree/original-version" target="_blank">View original code</a></li>
+                <li><a href="https://github.com/KlausFarron/CS-465-full-stack-development/tree/enhancement-one" target="_blank">View enhanced code</a></li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Narrative</h2>
+
+            <h3>Artifact Description</h3>
+            <p>
+                The artifact in this enhancement is Travlr Getaways, a MEAN stack application with 
+                two interfaces: acustomer-facing website for viewing available trips and an Angular 
+                site for administrators to add and edit trips. Both sites connect to a Node.js and
+                Express server that provides a REST API, and the trip data is stored in a
+                MongoDB database.
+            </p>
+            <p>
+                Although the original structure worked well, it lacked a search feature for
+                finding a specific trip. As a result, users had to scroll through every trip
+                to find a specific destination, which made it harder to find what they want.
+            </p>
+
+            <h3>Justification</h3>
+            <p>
+                I chose Travlr Getaways because it covers every section of a web application,
+                from the database to the user interface. Since my goal is to become a
+                full-stack developer, it reflects the kind of work I want to do.
+            </p>
+            <p>
+                Following my original plan, I added trip search and filtering while updating
+                both the API and the customer and admin interfaces:
+            </p>
+            <ul>
+                <li>
+                    <strong>Search API:</strong> The trips endpoint now accepts keywords and a
+                    price range. The keyword matches a trip's name or resort name, while the
+                    price range limits results to trips between a minimum and maximum. Users
+                    can search by keyword, by price, or by both, and the endpoint returns all
+                    trips when no search values are provided.
+                </li>
+                <li>
+                    <strong>Search page:</strong> I added a search form to the customer Travel
+                    page. It keeps the user's search after the page reloads and explains what
+                    went wrong if no trips are found.
+                </li>
+                <li>
+                    <strong>Admin search:</strong> I added the same search to the Angular admin
+                    site. It appears only for logged-in administrators and uses the same API as
+                    the customer page, so both searches return the same results.
+                </li>
+                <li>
+                    <strong>Input validation:</strong> The API validates each search value
+                    before it reaches the database. It also blocks NoSQL injection attempts.
+                </li>
+            </ul>
+            <p>
+                I designed the search inside the API rather than in each website to keep the
+                logic in one place. This keeps both interfaces behaving the same way and
+                reduces code redundancy.
+            </p>
+            <p>
+                While testing, I also fixed some weaknesses and vulnerabilities in the
+                surrounding code:
+            </p>
+            <ul>
+                <li>
+                    <strong>Error handling:</strong> The trip functions referenced an error
+                    variable that did not exist. As a result, a request with missing fields
+                    could crash the server. Now each function returns a message and the correct
+                    status code.
+                </li>
+                <li>
+                    <strong>Login token check:</strong> The original check rejected invalid
+                    tokens only because of an unintended error. I rewrote it to reject them
+                    intentionally.
+                </li>
+                <li>
+                    <strong>Account registration:</strong> Anyone could register and receive a
+                    token that allowed them to edit trips. Registration now requires a
+                    logged-in administrator, and it rejects duplicate emails.
+                </li>
+                <li>
+                    <strong>Navigation:</strong> The Travel menu was still linked to a static
+                    page, so I updated all 14 links to send users to the page with the search
+                    feature.
+                </li>
+            </ul>
+            <p>
+                Together, these changes show skills in API design, reactive forms, input
+                validation, and secure coding.
+            </p>
+
+            <h3>Course Outcomes</h3>
+            <p>
+                This enhancement meets ePortfolio outcomes 3 and 4. It designs a solution while
+                managing the trade-offs involved in design choices. The admin site could have
+                downloaded every trip before filtering them in the browser. However, this sends
+                unnecessary data and repeats the same logic on each site. So I built each search
+                from separate conditions before combining them. The downside is that it will
+                not scale well, but I plan to fix that in the database enhancement.
+            </p>
+            <p>
+                Outcome 4 focuses on delivering value with well-founded techniques. I used
+                industry-standard techniques to implement solutions that deliver value by making
+                the application less frustrating to use.
+            </p>
+            <p>
+                My original plan also did not include Outcome 5; however, building the new
+                features made me consider how someone could misuse it. To prevent that, the API
+                now rejects any search value that is not plain text. The enhancement also
+                partially supports Outcome 2 by showing clear messages instead of silent
+                failures.
+            </p>
+
+            <h3>Reflection</h3>
+            <p>
+                This feature was more complicated than I originally expected. Unlike earlier
+                courses, it didn't include a step-by-step guide. One lesson I learned is that
+                browser checks don't protect an API. The admin form required every field, so the
+                missing-field crash never appeared in normal use. However, tools like Postman can
+                skip the form entirely, so the server must check anything the browser checks.
+            </p>
+            <p>
+                I also faced challenges like clearing the search box and then searching again,
+                which returned an error. The customer search form also did not appear because the
+                menu was still linked to an old static page, which taught me how static files
+                differ from server-rendered pages. My changes to account registration also made
+                me reflect on how the first administrator would be created, which I had not
+                considered until this enhancement.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        CS 499 Computer Science Capstone – Southern New Hampshire University
+    </footer>
+
+</body>
+</html>
