@@ -62,7 +62,7 @@
                     <strong>Search API:</strong> The trips endpoint now accepts keywords and a
                     price range. The keyword matches a trip's name or resort name, while the
                     price range limits results to trips between a minimum and maximum. Users
-                    can search by keyword, by price, or by both, and the endpoint returns all
+                    can search by keyword or price, and the endpoint returns all
                     trips when no search values are provided.
                 </li>
                 <li>
@@ -112,17 +112,14 @@
                     feature.
                 </li>
             </ul>
-            <p>
-                Together, these changes show skills in API design, reactive forms, input
-                validation, and secure coding.
-            </p>
+           
 
             <h3>Course Outcomes</h3>
             <p>
-                This enhancement meets ePortfolio outcomes 3 and 4. It designs a solution while
+                This enhancement meets outcomes 3 and 4. It designs a solution while
                 managing the trade-offs involved in design choices. The admin site could have
-                downloaded every trip before filtering them in the browser. However, this sends
-                unnecessary data and repeats the same logic on each site. So I built each search
+                downloaded every trip before filtering them in the browser. However, this would send
+                unnecessary data and repeat the same logic. So I built each search
                 from separate conditions before combining them. The downside is that it will
                 not scale well, but I plan to fix that in the database enhancement.
             </p>
