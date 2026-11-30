@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhancement Two – Computer Science ePortfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Aleksandr Donovan – Computer Science ePortfolio</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="code-review.html">Code Review</a>
+            <a href="enhancement-one.html">Enhancement One</a>
+            <a href="enhancement-two.html">Enhancement Two</a>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Enhancement Two: Algorithms and Data Structures</h2>
+            <p>
+                <strong>Artifact:</strong> SNHU Investments, a C++ client management
+                application rebuilt from its compiled binary in CS 410 Software Reverse Engineering
+            </p>
+            <ul>
+                <li><a href="https://github.com/KlausFarron/CS-410-reverse-engineering/blob/main/original/Source.cpp" target="_blank">View original code</a></li>
+                <li><a href="https://github.com/KlausFarron/CS-410-reverse-engineering/blob/main/enhanced/Source.cpp" target="_blank">View enhanced code</a></li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Narrative</h2>
+
+            <h3>Artifact Description</h3>
+            <p>
+                The artifact for this enhancement is the SNHU Investments application created in
+                CS 410: Software Reverse Engineering. For the course, I analyzed the compiled binary
+                of an existing program and rebuilt it in C++, fixing several security problems along
+                the way. The program lets users log in, view the client list, and change each
+                client's investment service (brokerage or retirement).
+            </p>
+            <p>
+                The problem is that the program had five hard-coded clients stored in ten separate
+                variables, one for each name and one for each service. Adding a sixth client would
+                have required new variables and changes in several functions. This made the program
+                tedious to update and unable to grow without rewriting several parts.
+            </p>
+
+            <h3>Justification</h3>
+            <p>
+                I selected this artifact because of its data structure problem. It worked for
+                exactly five clients and had no way to add or remove clients. That made it a good
+                example of how data structures affect what a program can do. It also connects to
+                earlier work. I used an unordered_map in CS 300, and this project gave me another
+                chance to apply it and refresh my knowledge. Learning new material quickly does not
+                always stick, so using the same data structure in a different problem helped me
+                refresh my knowledge.
+            </p>
+            <p>
+                The components that best show my skills in algorithms and data structures are:
+            </p>
+            <ul>
+                <li>
+                    <strong>Client struct and unordered_map:</strong> I grouped each client's name
+                    and service into a Client structure, then stored all clients in an unordered_map
+                    keyed by client ID. Looking up a client by ID now takes constant time on average,
+                    regardless of how many clients there are.
+                </li>
+                <li>
+                    <strong>Sorting:</strong> An unordered_map does not keep its keys in order, so the
+                    display function copies the IDs into a vector and sorts them before printing. A
+                    std::map would keep the IDs in order automatically, but every lookup would take
+                    O(log n) time instead of O(1). Since looking up one client should be more common
+                    than printing the whole list, I kept the faster lookup and sort only when
+                    displaying.
+                </li>
+                <li>
+                    <strong>Adding clients with automatic IDs:</strong> New clients get an ID from a
+                    counter that only counts up. I chose a counter instead of finding the highest ID
+                    and adding one, because the counter is O(1) and it never reuses the ID of a
+                    deleted client.
+                </li>
+                <li>
+                    <strong>Deleting client:</strong> Clients can also be removed now with the map's
+                    erase operation. The program also asks for confirmation; any other answer cancels
+                    the deletion to avoid accidents.
+                </li>
+                <li>
+                    <strong>Searching by name:</strong> The new search finds partial matches and
+                    ignores uppercase and lowercase. Because the map is keyed by ID, a name search has
+                    to check every client, which is a linear O(n) search. I did this because it
+                    supports partial matches and lists every match, since two clients can share a
+                    name.
+                </li>
+            </ul>
+            <p>
+                I also improved the code structure by adding the EXIT_OPTION constant so the menu
+                range is defined in one place.
+            </p>
+
+            <h3>Course Outcomes</h3>
+            <p>
+                I believe this enhancement meets Outcomes 3 and 4. For Outcome 3, I designed a
+                solution using algorithmic principles and managed the trade-offs, such as the
+                difference between the searches. I could have added another map for names to IDs,
+                but it would not support partial matches. For Outcome 4, I used techniques that make
+                the program easier to maintain and expand, such as standard library containers,
+                shared helper functions, and named constants.
+            </p>
+            <p>
+                This enhancement also advances Outcome 5 because I added validation to client names
+                that allows only letters, spaces, hyphens, apostrophes, and periods, and requires at
+                least one letter. I chose an allowlist instead of only blocking digits because a
+                denylist would still let names like "John$%#" through. The confirmation before
+                deleting is also another example of safe defaults.
+            </p>
+
+            <h3>Reflection</h3>
+            <p>
+                The most important thing I learned is which operations are fast. I thought of an
+                unordered_map mainly as a faster way to look things up, but building the search
+                feature showed me that it is fast only for its key.
+            </p>
+            <p>
+                I also made design choices with the future in mind, since there is room to expand
+                the application. Choosing automatic IDs made it easier to avoid duplicate IDs and
+                user errors. Allowing duplicate names was also deliberate because two real people
+                can share the same name. That is also why changing and deleting clients use the
+                client ID instead of the name.
+            </p>
+            <p>
+                One challenge was keeping my code consistent as it grew. I believe it has roughly
+                doubled since the original. That is why I chose to add the EXIT_OPTION constant. It
+                was both safer and more tedious than changing the exit option throughout the code.
+                In a larger program, it would be much harder to find otherwise.
+            </p>
+            <p>
+                Another challenge was understanding refactoring. At first, I did not move everything
+                into a shared function. I did not realize it until I saw that the delete feature
+                needed the same client-number checks as the change feature. With one shared
+                function, I only have to make a future fix in one place.
+            </p>
+            <p>
+                Of course, limitations remain. The program still uses the hard-coded password from
+                the original course project, and it stores clients only in memory, so it loses all
+                changes when the program closes. In a real-world situation, the program would need
+                to store clients in a database.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        CS 499 Computer Science Capstone – Southern New Hampshire University
+    </footer>
+
+</body>
+</html>
