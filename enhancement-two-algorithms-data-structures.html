@@ -22,8 +22,8 @@
         <section>
             <h2>Enhancement Two: Algorithms and Data Structures</h2>
             <p>
-                <strong>Artifact:</strong> SNHU Investments, a C++ client management
-                application rebuilt from its compiled binary in CS 410 Software Reverse Engineering
+                <strong>Artifact:</strong> SNHU Investments, a C++ application rebuilt from its 
+                compiled binary in CS 410 Software Reverse Engineering
             </p>
             <ul>
                 <li><a href="https://github.com/KlausFarron/CS-410-reverse-engineering/blob/main/original/Source.cpp" target="_blank">View original code</a></li>
@@ -39,25 +39,23 @@
                 The artifact for this enhancement is the SNHU Investments application created in
                 CS 410: Software Reverse Engineering. For the course, I analyzed the compiled binary
                 of an existing program and rebuilt it in C++, fixing several security problems along
-                the way. The program lets users log in, view the client list, and change each
-                client's investment service (brokerage or retirement).
+                the way. The program allows users view and change each
+                client's investment service.
             </p>
             <p>
                 The problem is that the program had five hard-coded clients stored in ten separate
-                variables, one for each name and one for each service. Adding a sixth client would
+                variables. One for each name and one for each service. Adding a sixth client would
                 have required new variables and changes in several functions. This made the program
-                tedious to update and unable to grow without rewriting several parts.
+                tedious to update and it could not grow without rewriting several parts.
             </p>
 
             <h3>Justification</h3>
             <p>
-                I selected this artifact because of its data structure problem. It worked for
+                I selected this artifact because that exact data structure problem. It worked for
                 exactly five clients and had no way to add or remove clients. That made it a good
                 example of how data structures affect what a program can do. It also connects to
-                earlier work. I used an unordered_map in CS 300, and this project gave me another
-                chance to apply it and refresh my knowledge. Learning new material quickly does not
-                always stick, so using the same data structure in a different problem helped me
-                refresh my knowledge.
+                earlier course work. Learning new material quickly does not always stick, 
+                so using the same data structure in a different problem helped me refresh my knowledge.
             </p>
             <p>
                 The components that best show my skills in algorithms and data structures are:
@@ -134,7 +132,7 @@
             <p>
                 One challenge was keeping my code consistent as it grew. I believe it has roughly
                 doubled since the original. That is why I chose to add the EXIT_OPTION constant. It
-                was both safer and more tedious than changing the exit option throughout the code.
+                was both safer and less tedious than changing the exit option throughout the code.
                 In a larger program, it would be much harder to find otherwise.
             </p>
             <p>
