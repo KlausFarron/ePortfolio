@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhancement Three – Computer Science ePortfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Aleksandr Donovan – Computer Science ePortfolio</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="code-review.html">Code Review</a>
+            <a href="enhancement-one-software-design.html">Software Design</a>
+            <a href="enhancement-two-algorithms-data-structures.html">Algorithms and Data Structures</a>
+            <a href="enhancement-three-databases.html">Databases</a>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Enhancement Three: Databases</h2>
+            <p>
+                <strong>Artifact:</strong> Travlr Getaways, a full-stack travel booking application
+                built in CS 465 Full Stack Development
+            </p>
+            <ul>
+                <li><a href="https://github.com/KlausFarron/CS-465-full-stack-development/tree/original-version" target="_blank">View original code</a></li>
+                <li><a href="https://github.com/KlausFarron/CS-465-full-stack-development/tree/enhancement-three" target="_blank">View enhanced code</a></li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Narrative</h2>
+
+            <h3>Artifact Description</h3>
+            <p>
+                The artifact chosen for Enhancement 3 Databases is Travlr Getaways, which I built in
+                CS 465 Full Stack Development earlier this year. It builds upon Enhancement 1, where I
+                added trip search and filtering by keyword and price. The application uses Node.js and
+                Express for the public website and the REST API, MongoDB with Mongoose to store trip
+                records, and an Angular single-page application that administrators use to add and
+                edit trips.
+            </p>
+
+            <h3>Justification</h3>
+            <p>
+                I selected Travlr Getaways again because it fits my goal of becoming a full-stack
+                developer. It also continues the work I started in Enhancement One. In Enhancement
+                One, I added a price filter, but it did not change how the prices were stored in the
+                database, so the filter had to rely on a workaround.
+            </p>
+            <p>
+                Originally, I planned to add database indexes for this enhancement. However, while
+                preparing my code review, I realized that the trip code and name fields were already
+                indexed (Figure 1). When selecting my artifacts, I rushed into planning before closely
+                reviewing the existing database. I was not sure which artifacts to choose for my
+                enhancements and skimmed through them without a closer look.
+            </p>
+
+            <figure>
+                <img src="images/e3-figure-1.png" alt="MongoDB Compass Indexes tab showing the existing _id, code, and name indexes">
+                <figcaption>Figure 1</figcaption>
+            </figure>
+
+            <p>
+                Although my original plan didn't work out, my code review revealed a design problem in
+                how the application stores data. Trip prices were stored as text, such as "799.00",
+                instead of numbers (Figure 2). Because MongoDB does not compare numbers with text, a
+                numeric query in MongoDB Compass for trips between $500 and $1,500 returned no
+                results, even though trips existed in that range (Figure 3).
+            </p>
+
+            <figure>
+                <img src="images/e3-figure-2.png" alt="MongoDB Compass Schema tab showing perPerson stored as a string">
+                <figcaption>Figure 2</figcaption>
+            </figure>
+
+            <figure>
+                <img src="images/e3-figure-3.png" alt="MongoDB shell showing a count of 0 for a numeric price range and prices sorted as text">
+                <figcaption>Figure 3</figcaption>
+            </figure>
+
+            <p>
+                My Enhancement One price filter worked around this by converting every price with
+                $toDouble during the query. That produced correct results, but MongoDB still had to
+                read every trip and could not use an index.
+            </p>
+            <p>
+                Following the plan from my code review, I improved the artifact in three areas:
+            </p>
+            <ul>
+                <li>
+                    <strong>Data integrity:</strong> I changed the price to a Number type. I also
+                    added an API check that reuses the parsePrice function from Enhancement One. To
+                    convert the prices already stored as text, I also learned how to write scripts.
+                </li>
+                <li>
+                    Before converting anything, I wrote a script to add 10,000 test trips to the
+                    database so I could test the migration and later measure performance on a sizable
+                    dataset. The migration script then went through each trip and converted only the
+                    prices still stored as text. To check how it handled bad data, I added one trip
+                    with the price "$500".
+                </li>
+                <li>
+                    <strong>Advanced retrieval:</strong> I replaced the $toDouble workaround from
+                    enhancement one with a plain numeric range query and added sorting by price. The
+                    API only accepts two sort values and rejects anything else. I added a sort
+                    dropdown to both the Angular admin and the public Travel page. I also added each
+                    trip's price to the public Travel page, since the original template never
+                    displayed prices.
+                </li>
+                <li>
+                    <strong>Query performance:</strong> With 10,000 test trips added, I could measure
+                    how MongoDB actually ran a price search for trips. I used MongoDB's explain
+                    command, which showed whether a query scans the whole collection or uses an index,
+                    how many documents it read, and how long it took. I ran the same search three
+                    times at each stage: with the original text prices, after converting the prices
+                    to numbers, and after adding a price index. All three versions returned the same
+                    2,202 trips, but the work MongoDB did changed a lot:
+                </li>
+            </ul>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Version</th>
+                        <th>How MongoDB searched</th>
+                        <th>Documents read</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Text prices with $toDouble</td>
+                        <td>Collection scan</td>
+                        <td>10,006</td>
+                        <td>about 24 ms</td>
+                    </tr>
+                    <tr>
+                        <td>Number prices, no index</td>
+                        <td>Collection scan</td>
+                        <td>10,006</td>
+                        <td>about 8 ms</td>
+                    </tr>
+                    <tr>
+                        <td>Number prices with index</td>
+                        <td>Index scan</td>
+                        <td>2,202</td>
+                        <td>about 4 ms</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p>
+                Fixing the data type alone made the query about three times faster, and the index
+                made it about twice as fast again (Figures 4, 5, and 6). The components that best show
+                my skills are the schema design and validation, the migration script, and the way I
+                measured each change.
+            </p>
+
+            <figure>
+                <img src="images/e3-figure-4.png" alt="explain output for the $toDouble query: collection scan, 10,006 documents examined">
+                <figcaption>Figure 4</figcaption>
+            </figure>
+
+            <figure>
+                <img src="images/e3-figure-5.png" alt="explain output for numeric prices without an index: collection scan, 10,006 documents examined">
+                <figcaption>Figure 5</figcaption>
+            </figure>
+
+            <figure>
+                <img src="images/e3-figure-6.png" alt="explain output for numeric prices with an index: index scan, 2,202 documents examined">
+                <figcaption>Figure 6</figcaption>
+            </figure>
+
+            <h3>Course Outcomes</h3>
+            <p>
+                In Module One, I planned to meet Outcome 4. Although the plan shifted from adding
+                indexes to fixing the price data, I believe I met the Outcome. I used well-founded
+                database techniques and tools, including schema types, validation, a migration
+                script, indexes, and MongoDB Compass, to fix a problem.
+            </p>
+            <p>
+                I met Outcome 3 because I evaluated the trade-offs of the price index. It uses
+                73.7 kB of storage and does not sort all trips faster. However, since it speeds up
+                price-range searches, which are far more common in Travlr than adding or editing
+                trips, I decided to keep it
+            </p>
+            <p>
+                The enhancement also addresses Outcome 5, because I made sure invalid data cannot be
+                saved to the database. Prices are now checked in three places: the Angular form, the
+                API, and the database schema. Each layer catches problems the others might miss. For
+                example, the schema alone would accept a blank space as a price of 0, but the API
+                check rejects it.
+            </p>
+
+            <h3>Reflection</h3>
+            <p>
+                Much of this enhancement was unfamiliar to me, and I learned many new tools and
+                techniques. The first was writing scripts. In CS 465, I ran the seed script the course
+                gave me, but for this enhancement, I wrote my own. I also learned how a script
+                connects to the database.
+            </p>
+            <p>
+                I also learned how to use the MongoDB shell inside Compass. Before this, I had only
+                used Compass to look at documents. For this enhancement, I had to run queries
+                directly. I also learned a lot about Compass's Schema and Indexes tabs, which helped
+                me confirm the data type before and after the migration.
+            </p>
+            <p>
+                The biggest new skill was testing database performance. I learned how to see whether
+                a query scans the whole collection or uses an index, how many documents it reads, and
+                how long it takes. This showed me that an index does not always make things faster.
+            </p>
+            <p>
+                The new tools were also my main challenge, because small mistakes were easy to make.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        CS 499 Computer Science Capstone – Southern New Hampshire University
+    </footer>
+
+</body>
+</html>
