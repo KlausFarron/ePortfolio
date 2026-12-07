@@ -218,6 +218,27 @@
             <p>
                 The new tools were also my main challenge, because small mistakes were easy to make.
             </p>
+            
+            <h3>Incorporating Feedback</h3>
+            <p>
+                After reviewing my enhancement, my instructor suggested using Decimal128 or
+                integer-based storage to keep prices precise. This is because a regular number in
+                MongoDB is a floating-point value and cannot store every amount with cents exactly.
+            </p>
+            <p>
+                This was not an issue with Travlr's current prices, since they were whole dollars.
+                However, the application would still have accepted a price like $799.99. To fix it, I
+                considered three options: Decimal128, storing prices in cents, and requiring
+                whole-dollar prices. Decimal128 and cents would both require another migration and
+                updates to the API, Angular admin, and the public Travel page. Since Travlr already
+                prices in whole dollars, requiring whole-dollar prices solved the problem without a
+                migration or extra conversions.
+            </p>
+            <p>
+                The Angular form, the API, and the database schema now all reject prices with cents.
+                This keeps the implementation aligned with the whole-dollar pricing choice. If Travlr
+                ever needs cents, my next step would be to store prices in cents.
+            </p>
         </section>
     </main>
 
