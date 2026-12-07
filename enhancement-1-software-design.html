@@ -154,6 +154,27 @@
                 me reflect on how the first administrator would be created, which I had not
                 considered until this enhancement.
             </p>
+
+            <h3>Incorporating Feedback</h3>
+            <p>
+                The first administrator feedback pointed to a problem I created. In this enhancement, I
+                closed a security hole by allowing only logged-in administrators to create accounts.
+                This restriction made the application more secure, but it also created a new problem:
+                a new installation would have no administrator to log in. The account also could not
+                be added manually in MongoDB Compass because it stores the password as a salt and hash
+                instead of plain text.
+            </p>
+            <p>
+                To solve this, I wrote a script and documented how to use it in the project's README.
+                The script creates an account only when no accounts exist, which prevents it from being
+                used later to add administrators. Afterward, I tested it on a separate, empty database,
+                where it created the first administrator with a hashed password and refused to create a
+                second one.
+            </p>
+            <p>
+                This showed me that closing one security hole can create another problem that also
+                needs a secure solution.
+            </p>
         </section>
     </main>
 
