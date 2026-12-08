@@ -148,6 +148,30 @@
                 changes when the program closes. In a real-world situation, the program would need
                 to store clients in a database.
             </p>
+
+            <h3>Incorporating Feedback</h3>
+            <p>
+                My instructor suggested two changes for the final version: persistent storage and the
+                hard-coded password.
+            </p>
+            <p>
+                Before, the program kept clients only in memory, so changes were lost when the
+                application closed. Now it saves clients to a text file after every change and loads
+                them during login. The file also stores the next client ID, so a deleted client's ID
+                cannot be reused after a restart. Because anyone could edit a plain text file, the
+                program also checks each line as it loads and skips invalid data.
+            </p>
+            <p>
+                I did not change the hard-coded password because that would require an authentication
+                system with stored, hashed passwords. That would move beyond this enhancement's focus on
+                algorithms and data structures. I documented it as a known limitation in the project's
+                README to make that decision clear.
+            </p>
+            <p>
+                As the program grows, I would also split it into separate files, such as one for saving
+                and loading clients and one for the menu, to keep the code easier to maintain and make
+                that structure clearer.
+            </p>
         </section>
     </main>
 
