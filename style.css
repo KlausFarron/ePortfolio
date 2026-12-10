@@ -1,4 +1,9 @@
 /* Shared style for every ePortfolio page */
+:root {
+    --navy: #0a2c5a;
+    --gold: #f2b31b;
+}
+
 body {
     font-family: Arial, Helvetica, sans-serif;
     line-height: 1.6;
@@ -7,16 +12,17 @@ body {
     margin: 0;
 }
 
-/* Top bar with name and menu */
+/* Header and menu */
 header {
-    background-color: #1f4e5f;
+    background-color: var(--navy);
+    border-bottom: 4px solid var(--gold);
     color: #ffffff;
     padding: 20px 40px;
     text-align: center;
 }
 
 header h1 {
-    margin: 0;
+    margin: 0 0 8px;
     font-size: 26px;
 }
 
@@ -33,17 +39,20 @@ nav a {
 }
 
 nav a:hover {
-    text-decoration: underline;
+    color: var(--gold);
 }
 
-/* Main page content */
+/* Page content */
 main {
     max-width: 900px;
     margin: 30px auto;
     padding: 0 20px;
 }
 
-/* White boxes for each section */
+main a {
+    color: var(--navy);
+}
+
 section {
     background-color: #ffffff;
     padding: 20px 30px;
@@ -52,18 +61,24 @@ section {
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
+section h2 {
+    color: var(--navy);
+}
+
+section h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--gold);
+    margin-top: 6px;
+}
+
 img {
     max-width: 100%;
     border: 1px solid #cccccc;
 }
 
-footer {
-    text-align: center;
-    color: #666666;
-    padding: 20px;
-}
-
-/* Figures (screenshots) with captions */
 figure {
     margin: 20px 0;
 }
@@ -74,7 +89,7 @@ figcaption {
     margin-bottom: 6px;
 }
 
-/* Results table */
+/* Tables */
 table {
     width: 100%;
     border-collapse: collapse;
@@ -89,21 +104,17 @@ td {
 }
 
 th {
-    background-color: #1f4e5f;
+    background-color: var(--navy);
     color: #ffffff;
 }
 
 /* Embedded YouTube video */
 .video-wrapper {
-    position: relative;
     aspect-ratio: 16 / 9;
-    width: 100%;
     margin: 20px 0 10px;
 }
 
 .video-wrapper iframe {
-    position: absolute;
-    inset: 0;
     width: 100%;
     height: 100%;
     border: 0;
@@ -112,4 +123,90 @@ th {
 
 .video-link {
     text-align: center;
+}
+
+/* Artifact cards */
+.artifact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+}
+
+.artifact-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+    border: 1px solid #e2e8eb;
+    border-top: 5px solid var(--navy);
+    border-radius: 8px;
+    color: #222222;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-algo {
+    border-top-color: var(--gold);
+}
+
+.artifact-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.card-number {
+    font-size: 34px;
+    font-weight: bold;
+    line-height: 1;
+    color: var(--navy);
+}
+
+.card-category {
+    font-weight: bold;
+    font-size: 17px;
+}
+
+.card-desc {
+    font-size: 14px;
+    color: #555555;
+    flex-grow: 1;
+}
+
+.card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.card-tags span {
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 12px;
+    background-color: #eef1f7;
+    color: var(--navy);
+}
+
+.card-cta {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.arrow {
+    display: inline-block;
+    transition: transform 0.2s;
+}
+
+.artifact-card:hover .arrow {
+    transform: translateX(5px);
+}
+
+/* Footer */
+footer {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 20px;
+    border-top: 2px solid var(--gold);
+    text-align: center;
+    color: #666666;
 }
