@@ -172,20 +172,6 @@ th {
     flex-grow: 1;
 }
 
-.card-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-}
-
-.card-tags span {
-    font-size: 12px;
-    padding: 2px 8px;
-    border-radius: 12px;
-    background-color: #eef1f7;
-    color: var(--navy);
-}
-
 .card-cta {
     font-size: 14px;
     font-weight: bold;
