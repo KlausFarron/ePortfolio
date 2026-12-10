@@ -201,6 +201,41 @@ th {
     transform: translateX(5px);
 }
 
+/* Code link buttons */
+.code-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: 2px solid var(--navy);
+    border-radius: 6px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-primary {
+    background-color: var(--navy);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: #143f7a;
+}
+
+.btn-outline {
+    color: var(--navy);
+}
+
+.btn-outline:hover {
+    background-color: var(--navy);
+    color: #ffffff;
+}
+
 /* Footer */
 footer {
     max-width: 860px;
