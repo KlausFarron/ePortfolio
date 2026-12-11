@@ -240,7 +240,7 @@ html {
 .back-to-top {
     position: fixed;
     bottom: 25px;
-    right: 25px;
+    right: max(25px, calc(50% - 516px));
     width: 46px;
     height: 46px;
     display: flex;
